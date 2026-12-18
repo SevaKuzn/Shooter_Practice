@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 29
-  productGUID: 7ed65bba5ddc68e4fab0ebc9cff5dcf8
+  productGUID: 2e10b32758f4d9b45983f34b7a6a10c7
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -929,10 +929,10 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 662f74ec-8960-4f44-a347-f9e4bd774420
+  cloudProjectId: 4f9c3038-ccc7-49c8-9a28-53ef2d522458
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Shooter_Practice
+  projectName: Shooter_Practice 2026-12-18_16-57-13
   organizationId: luckeplay845
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
