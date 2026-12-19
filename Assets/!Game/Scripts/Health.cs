@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using UnityEditor;
 using UnityEngine;
 
 public class Health
@@ -7,7 +8,6 @@ public class Health
     private readonly float _maxHealth;
 
     private float _currentHealth;
-
     public Health(float minHealth, float maxHealth)
     {
         _minHealth = minHealth;
@@ -16,11 +16,13 @@ public class Health
         _currentHealth = maxHealth;
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, out float targetHp)
     {
+        targetHp = _currentHealth;
         if (_currentHealth <= damage)
         {
             _currentHealth = 0f;
+            targetHp = 0f;
         }
         else
         {

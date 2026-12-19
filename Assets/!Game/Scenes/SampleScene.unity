@@ -1290,7 +1290,7 @@ GameObject:
   - component: {fileID: 806315296}
   m_Layer: 0
   m_Name: Ground
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -2199,14 +2199,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _maxHealth: 100
   moveSpeed: 6
-  gravity: 0
+  gravity: -1
   cameraPivot: {fileID: 330585546}
   mouseSensitivity: 0.15
   minPitch: -80
   maxPitch: 80
+  jumpForce: 20
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _controller: {fileID: 1204491678}
+  _rigidBody: {fileID: 1204491679}
 --- !u!143 &1204491678
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2274,7 +2277,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -2688,14 +2691,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   _damage: 12
-  _maxDistance: 10
+  _maxDistance: 50
   _camera: {fileID: 330585545}
   _layerMask:
     serializedVersion: 2
     m_Bits: 4294967295
   lineRenderer: {fileID: 1782960413}
   _shootPos: {fileID: 1712282201}
-  _shootCooldown: 0
+  _shootCooldown: 0.15
+  _effectPrefab: {fileID: 8248710277261908044, guid: b849ba5b2f6157e4ab38b433a47fda35, type: 3}
 --- !u!120 &1782960413
 LineRenderer:
   serializedVersion: 3

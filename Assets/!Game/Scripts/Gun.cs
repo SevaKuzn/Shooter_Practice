@@ -11,13 +11,16 @@ public class Gun : MonoBehaviour
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private GameObject _shootPos;
     [SerializeField] private float _shootCooldown;
-    private bool _isCooldown;
+    [SerializeField] private GameObject _effectPrefab;
+    private bool _isUncooldown = true;
     private bool _isTarget;
+    private float _targetHP;
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.isPressed && _isUncooldown)
         {
             Shoot();
+            StartCoroutine(Cooldown());
         }
         DebugRay();
     }
@@ -26,7 +29,7 @@ public class Gun : MonoBehaviour
     {
         Transform view = _camera.transform;
         Ray ray = new Ray(view.position, view.forward);
-        if (!Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _layerMask))
+        if (!Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _layerMask) || !hit.collider.TryGetComponent(out Enemy _enemy))
         {
             _isTarget = false;
             StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
@@ -35,20 +38,26 @@ public class Gun : MonoBehaviour
         if (hit.collider.TryGetComponent(out Enemy enemy))
         {
             _isTarget = true;
+            GameObject spawn = Instantiate(_effectPrefab, hit.point, view.rotation);
             StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
-            enemy._health.TakeDamage(_damage);
+            enemy._health.TakeDamage(_damage, out _targetHP);
+            if (_targetHP == 0)
+            {
+                Destroy(enemy, 1f);
+            }
+            Destroy(spawn, 2f);
         }
     }
 
     private void DebugRay()
     {
-        if (Physics.Raycast(_camera.transform.position, transform.forward, out RaycastHit hit, _maxDistance))
+        if (Physics.Raycast(_camera.transform.position, _camera.transform.forward, out RaycastHit hit, _maxDistance))
         {
-            Debug.DrawRay(_camera.transform.position, transform.forward * hit.distance, Color.red);
+            Debug.DrawRay(_camera.transform.position, _camera.transform.forward * hit.distance, Color.red);
         }
         else
         {
-            Debug.DrawRay(_camera.transform.position, transform.forward * _maxDistance, Color.green);
+            Debug.DrawRay(_camera.transform.position, _camera.transform.forward * _maxDistance, Color.green);
         }
     }
 
@@ -56,17 +65,26 @@ public class Gun : MonoBehaviour
     {
         if (isTarget == true)
         {
+            lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, _shootPos.transform.position);
             lineRenderer.SetPosition(1, hit.point);
             yield return new WaitForSeconds(0.01f);
-            lineRenderer.SetPosition(1, _shootPos.transform.position);
+            lineRenderer.positionCount = 0;
         }
         if (isTarget == false)
         {
+            lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, _shootPos.transform.position);
-            lineRenderer.SetPosition(1, _camera.transform.position + transform.forward * maxDistance);
+            lineRenderer.SetPosition(1, _camera.transform.position + _camera.transform.forward * maxDistance);
             yield return new WaitForSeconds(0.01f);
-            lineRenderer.SetPosition(1, _shootPos.transform.position);
+            lineRenderer.positionCount = 0;
         }
+    }
+
+    private IEnumerator Cooldown()
+    {
+        _isUncooldown = false;
+        yield return new WaitForSeconds(_shootCooldown);
+        _isUncooldown = true;
     }
 }
