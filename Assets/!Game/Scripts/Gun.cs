@@ -29,18 +29,15 @@ public class Gun : MonoBehaviour
         if (!Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _layerMask))
         {
             _isTarget = false;
-            Debug.Log(_isTarget);
-            //StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
+            StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
             return;
         }
         if (hit.collider.TryGetComponent(out Enemy enemy))
         {
-            Debug.Log(_isTarget);
             _isTarget = true;
-            //StartCoroutine(DrawShoot(hit));
+            StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
             enemy._health.TakeDamage(_damage);
         }
-        StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
     }
 
     private void DebugRay()
@@ -55,20 +52,20 @@ public class Gun : MonoBehaviour
         }
     }
 
-    private IEnumerator DrawShoot(RaycastHit hit, float _maxDistace, bool isTarget)
+    private IEnumerator DrawShoot(RaycastHit hit, float maxDistance, bool isTarget)
     {
-        if (isTarget)
+        if (isTarget == true)
         {
             lineRenderer.SetPosition(0, _shootPos.transform.position);
             lineRenderer.SetPosition(1, hit.point);
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.01f);
             lineRenderer.SetPosition(1, _shootPos.transform.position);
         }
-        if (!isTarget)
+        if (isTarget == false)
         {
             lineRenderer.SetPosition(0, _shootPos.transform.position);
-            lineRenderer.SetPosition(1, _camera.transform.position * _maxDistance);
-            yield return new WaitForSeconds(0.5f);
+            lineRenderer.SetPosition(1, _camera.transform.position + transform.forward * maxDistance);
+            yield return new WaitForSeconds(0.01f);
             lineRenderer.SetPosition(1, _shootPos.transform.position);
         }
     }
