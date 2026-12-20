@@ -3,29 +3,40 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth;
+    [SerializeField] private float _maxHealth = 100f;
     [SerializeField] private float moveSpeed = 6f;
-    [SerializeField] private float gravity = -20f;
+    [SerializeField] private float jumpForce = 7f;
+    [SerializeField] private float jumpCooldown = 0.3f;
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
-    [SerializeField] private float jumpForce = 6f;
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference jumpAction;
-    [SerializeField] private CharacterController _controller;
     [SerializeField] private Rigidbody _rigidBody;
-    private Vector3 _velocity;
-    private float _pitch;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private float groundCheckRadius = 0.25f;
+    [SerializeField] private LayerMask groundMask;
+
     public Health _health;
-    private bool _isGround;
+    private float _pitch;
+    private bool _isGrounded;
+    private bool _jumpRequested;
+    private float _lastJumpTime;
 
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         _health = new Health(0, _maxHealth);
+
+        _rigidBody.interpolation = RigidbodyInterpolation.Interpolate;
+        _rigidBody.constraints = RigidbodyConstraints.FreezeRotation;
+        _rigidBody.linearDamping = 0f;
+        _rigidBody.angularDamping = 0f;
+        _rigidBody.useGravity = true;
+        _rigidBody.collisionDetectionMode = CollisionDetectionMode.Continuous;
     }
 
     private void OnEnable()
@@ -33,7 +44,7 @@ public class Player : MonoBehaviour
         moveAction.action.Enable();
         lookAction.action.Enable();
         jumpAction.action.Enable();
-        jumpAction.action.performed += Jump;
+        jumpAction.action.performed += OnJump;
     }
 
     private void OnDisable()
@@ -41,59 +52,76 @@ public class Player : MonoBehaviour
         moveAction.action.Disable();
         lookAction.action.Disable();
         jumpAction.action.Disable();
-        jumpAction.action.performed -= Jump;
+        jumpAction.action.performed -= OnJump;
     }
 
     private void Update()
     {
         HandleLook();
+        CheckGround();
+    }
+
+    private void FixedUpdate()
+    {
         HandleMove();
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void CheckGround()
     {
-        if (other.CompareTag("Ground"))
-        {
-            _isGround = true;
-        }
+        Vector3 checkPos = groundCheck != null ? groundCheck.position : transform.position;
+
+        Color gizmoColor = _isGrounded ? Color.green : Color.red;
+        Debug.DrawRay(checkPos, Vector3.down * 0.1f, gizmoColor);
+
+        _isGrounded = Physics.CheckSphere(checkPos, groundCheckRadius, groundMask, QueryTriggerInteraction.Ignore);
     }
 
-    private void Jump(InputAction.CallbackContext context)
+    private void OnJump(InputAction.CallbackContext context)
     {
-        if (_isGround)
+        if (Time.time - _lastJumpTime < jumpCooldown)
         {
-            Vector3 velocity = _rigidBody.linearVelocity;
-            velocity.y = 0;
-            _rigidBody.linearVelocity = velocity;
-
-            _rigidBody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            return;
         }
+
+        _jumpRequested = true;
     }
 
     private void HandleLook()
     {
         Vector2 lookInput = lookAction != null ? lookAction.action.ReadValue<Vector2>() : Vector2.zero;
 
-        float yaw = lookInput.x * mouseSensitivity;
-        transform.Rotate(Vector3.up * yaw);
+        transform.Rotate(Vector3.up * lookInput.x * mouseSensitivity);
+
         _pitch = Mathf.Clamp(_pitch - lookInput.y * mouseSensitivity, minPitch, maxPitch);
         cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
-
     }
 
     private void HandleMove()
     {
-        if (_controller.isGrounded)
-        {
-            _velocity.y = 0f;
-        }
         Vector2 moveInput = moveAction != null ? moveAction.action.ReadValue<Vector2>() : Vector2.zero;
-
-
-        _velocity.y += gravity * Time.deltaTime;
-        float currentSpeed = moveSpeed;
         Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
-        Vector3 finalMotion = moveDir * currentSpeed + Vector3.up * _velocity.y;
-        _controller.Move(finalMotion * Time.deltaTime);
+
+        Vector3 velocity = _rigidBody.linearVelocity;
+        Vector3 horizontalVel = new Vector3(moveDir.x * moveSpeed, velocity.y, moveDir.z * moveSpeed);
+
+        _rigidBody.linearVelocity = horizontalVel;
+
+        if (_jumpRequested && _isGrounded)
+        {
+            if (Mathf.Abs(velocity.y) < 1f)
+            {
+                _rigidBody.AddForce(Vector3.up * jumpForce * _rigidBody.mass, ForceMode.Impulse);
+                _lastJumpTime = Time.time;
+                _jumpRequested = false;
+            }
+            else
+            {
+                _jumpRequested = false;
+            }
+        }
+        if (!_isGrounded)
+        {
+            _jumpRequested = false;
+        }
     }
 }
