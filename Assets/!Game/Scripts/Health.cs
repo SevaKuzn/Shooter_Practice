@@ -1,5 +1,3 @@
-using JetBrains.Annotations;
-using UnityEditor;
 using UnityEngine;
 
 public class Health
@@ -8,11 +6,14 @@ public class Health
     private readonly float _maxHealth;
 
     private float _currentHealth;
+
+    public bool IsDead => _currentHealth <= 0f;
+    public float CurrentHealth => _currentHealth;
+
     public Health(float minHealth, float maxHealth)
     {
         _minHealth = minHealth;
         _maxHealth = maxHealth;
-
         _currentHealth = maxHealth;
     }
 
@@ -28,6 +29,6 @@ public class Health
         {
             _currentHealth -= damage;
         }
-        Debug.Log($"Текущее здоровье {_currentHealth}");
+        Debug.Log($"Текущее здоровье: {_currentHealth}");
     }
 }

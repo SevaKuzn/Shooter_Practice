@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float jumpCooldown = 0.3f;
-    [SerializeField] private Transform playerVisual; // НОВОЕ: ссылка на PlayerVisual
+    [SerializeField] private Transform playerVisual;
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float minPitch = -80f;
@@ -58,7 +58,6 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        // Вращение камеры в Update для максимальной отзывчивости
         HandleLook();
         CheckGround();
     }
@@ -88,14 +87,8 @@ public class Player : MonoBehaviour
     private void HandleLook()
     {
         Vector2 lookInput = lookAction != null ? lookAction.action.ReadValue<Vector2>() : Vector2.zero;
+        playerVisual.Rotate(Vector3.up * lookInput.x * mouseSensitivity * Time.deltaTime * 60f);
 
-        // Вращаем PlayerVisual (не Rigidbody!) по оси Y
-        if (playerVisual != null)
-        {
-            playerVisual.Rotate(Vector3.up * lookInput.x * mouseSensitivity);
-        }
-
-        // Наклон камеры по оси X
         _pitch = Mathf.Clamp(_pitch - lookInput.y * mouseSensitivity, minPitch, maxPitch);
         cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
     }
@@ -103,17 +96,8 @@ public class Player : MonoBehaviour
     private void HandleMove()
     {
         Vector2 moveInput = moveAction != null ? moveAction.action.ReadValue<Vector2>() : Vector2.zero;
-
-        // Используем playerVisual для определения направления движения
         Vector3 moveDir = Vector3.zero;
-        if (playerVisual != null)
-        {
-            moveDir = playerVisual.right * moveInput.x + playerVisual.forward * moveInput.y;
-        }
-        else
-        {
-            moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
-        }
+        moveDir = playerVisual.right * moveInput.x + playerVisual.forward * moveInput.y;
 
         Vector3 velocity = _rigidBody.linearVelocity;
         Vector3 horizontalVel = new Vector3(moveDir.x * moveSpeed, velocity.y, moveDir.z * moveSpeed);

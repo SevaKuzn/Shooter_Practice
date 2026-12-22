@@ -1,10 +1,10 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Gun : MonoBehaviour
 {
-    [Header("Gun Settings")]
     [SerializeField] private float _damage;
     [SerializeField] private float _maxDistance;
     [SerializeField] private Camera _camera;
@@ -15,7 +15,6 @@ public class Gun : MonoBehaviour
     [SerializeField] private GameObject _effectPrefab;
     [SerializeField] private AudioSource _shootSource;
     [SerializeField] private GameObject _shootEffectPrefab;
-
     [SerializeField] private float _recoilKick = 3f;
     [SerializeField] private float _recoilDuration = 0.05f;
     [SerializeField] private float _recoilRecoveryTime = 0.2f;
@@ -72,7 +71,7 @@ public class Gun : MonoBehaviour
 
             if (_targetHP == 0)
             {
-                Destroy(enemy, 1f);
+                Destroy(enemy.gameObject);
             }
             Destroy(spawn, 1f);
         }
