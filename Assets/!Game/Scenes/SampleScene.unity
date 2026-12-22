@@ -2886,7 +2886,7 @@ GameObject:
   - component: {fileID: 713697700}
   - component: {fileID: 713697699}
   - component: {fileID: 713697698}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Point (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4029,15 +4029,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 385566120344281389, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1062067734858492336, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1914291020298361009, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1990229313573955943, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2007598338633457434, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2983611971181797970, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Name
@@ -4045,11 +4053,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2983611971181797970, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3154581463546109710, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3161961985972537525, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4093,15 +4101,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3489024793411547940, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3978252180184186139, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4895185999829988958, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4895186000045427407, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5469568799285058069, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7832934809160755222, guid: 99df9b474aab2fa4789472e3f00f3e2a, type: 3}
       propertyPath: m_Mesh
@@ -6631,7 +6647,7 @@ GameObject:
   - component: {fileID: 1530716094}
   - component: {fileID: 1530716093}
   - component: {fileID: 1530716092}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
