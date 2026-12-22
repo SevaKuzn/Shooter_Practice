@@ -12,6 +12,8 @@ public class Gun : MonoBehaviour
     [SerializeField] private GameObject _shootPos;
     [SerializeField] private float _shootCooldown;
     [SerializeField] private GameObject _effectPrefab;
+    [SerializeField] private AudioSource _shootSource;
+    [SerializeField] private GameObject _shootEffectPrefab;
     private bool _isUncooldown = true;
     private bool _isTarget;
     private float _targetHP;
@@ -31,8 +33,11 @@ public class Gun : MonoBehaviour
         Ray ray = new Ray(view.position, view.forward);
         if (!Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _layerMask) || !hit.collider.TryGetComponent(out Enemy _enemy))
         {
+            GameObject spawn = Instantiate(_effectPrefab, hit.point, view.rotation);
             _isTarget = false;
             StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
+            var flash = Instantiate(_shootEffectPrefab, _shootPos.transform);
+            _shootSource.Play();
             return;
         }
         if (hit.collider.TryGetComponent(out Enemy enemy))
@@ -40,6 +45,8 @@ public class Gun : MonoBehaviour
             _isTarget = true;
             GameObject spawn = Instantiate(_effectPrefab, hit.point, view.rotation);
             StartCoroutine(DrawShoot(hit, _maxDistance, _isTarget));
+            var flash = Instantiate(_shootEffectPrefab, _shootPos.transform);
+            _shootSource.Play();
             enemy._health.TakeDamage(_damage, out _targetHP);
             if (_targetHP == 0)
             {
